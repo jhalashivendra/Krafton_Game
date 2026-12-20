@@ -1,3 +1,22 @@
-# Krafton_Game (Shivendra Jhala, 22B0027)
-## Please install node js before running these files. (node-v24.11.1-x64)
-## I have also added a simple physical collision logic in between players
+# Coin Collector
+
+Race other players to collect gold coins in a shared browser arena. Each coin earns one point. The Node.js server handles movement, collisions and scoring. Each browser draws the game on an HTML canvas.
+
+## Play locally
+
+Install [Node.js](https://nodejs.org/) with npm. From the project directory, run the following commands.
+
+```sh
+npm ci
+npm start
+```
+
+1. Leave the terminal running and open `client.html` in a browser. The client connects to `ws://localhost:8080`.
+2. Open the same file in a second window to add another player.
+3. Move with **WASD** or the **arrow keys** in the active window. Your square is blue and other players are red. Watch the scores below the arena.
+
+Press **Ctrl+C** in the terminal to stop the server.
+
+## Why movement feels delayed
+
+The [server](server.js) deliberately delays messages by 200 ms in each direction to simulate network latency. It updates the game 20 times per second and sends each player a snapshot of the arena over WebSockets. The [client](client.html) interpolates between snapshots to smooth other players’ movement.
