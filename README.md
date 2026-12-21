@@ -1,6 +1,6 @@
 # Coin Collector
 
-Race other players to collect gold coins in a shared browser arena. Each coin earns one point. The Node.js server handles movement, collisions and scoring. Each browser draws the game on an HTML canvas.
+Race other players to collect gold coins in a shared browser arena. Collect a coin to score a point. Open a second browser window to add another player.
 
 ## Play locally
 
@@ -17,6 +17,8 @@ npm start
 
 Press **Ctrl+C** in the terminal to stop the server.
 
-## Why movement feels delayed
+## How multiplayer works
 
-The [server](server.js) deliberately delays messages by 200 ms in each direction to simulate network latency. It updates the game 20 times per second and sends each player a snapshot of the arena over WebSockets. The [client](client.html) interpolates between snapshots to smooth other players’ movement.
+The [Node.js server](server.js) handles movement, collisions and scoring. Each browser draws the game on an HTML canvas.
+
+The server deliberately delays messages by 200 ms in each direction to simulate network latency. It updates the game 20 times per second and sends each player a snapshot of the arena over WebSockets. The [client](client.html) interpolates between snapshots to smooth other players’ movement.
